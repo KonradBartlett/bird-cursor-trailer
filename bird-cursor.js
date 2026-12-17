@@ -12,7 +12,7 @@
   let state = "fly", dir = "e", facing = "e";
   let lastMove = 0, fallUntil = 0, visible = false;
 
-  addEventListener("pointermove", (e) => {
+  const onPointer = (e) => {
     tx = e.clientX;
     ty = e.clientY;
     lastMove = performance.now();
@@ -20,7 +20,11 @@
       visible = true;
       el.style.opacity = "1";
     }
-  }, { passive: true });
+  };
+
+  addEventListener("pointerdown", onPointer, { passive: true });
+  addEventListener("pointermove", onPointer, { passive: true });
+  addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
 
   const setAttr = (nextState, nextDir) => {
     if (state !== nextState) el.dataset.state = state = nextState;
