@@ -74,7 +74,7 @@
 
       const speed = Math.hypot(vx, vy);
       if (speed > 0.25) {
-        if (Math.abs(vx) > 0.15) facing = vx >= 0 ? "e" : "w";
+        if (speed > 1.6 && Math.abs(vx) > 0.4) facing = vx >= 0 ? "e" : "w";
         const idx = Math.round(Math.atan2(vy, vx) / (Math.PI / 4)) & 7;
         setAttr("fly", DIRS[idx]);
       }
